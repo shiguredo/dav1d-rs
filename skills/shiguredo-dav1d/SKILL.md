@@ -16,7 +16,7 @@ description: >-
 - crate 名: `shiguredo_dav1d`
 - crate バージョン: 2026.4.0-canary.0
 - 公開済み安定版: 2026.3.0
-- dav1d バージョン: 1.5.4
+- dav1d バージョン: 1.6.0
 - Rust Edition: 2024
 - 最小 Rust バージョン: 1.93
 - ライセンス: Apache-2.0
@@ -434,6 +434,7 @@ impl EventFlags {
 
 `NEW_SEQUENCE` は新しいシーケンスヘッダー、`NEW_OP_PARAMS_INFO` は新しいオペレーティングパラメーターを示す。
 取得したフラグは、最後に `next_frame()` が返したフレームに対応する。
+そのため、フレームを取得した後に `get_event_flags()` を呼ぶ。
 `get_event_flags()` を呼ぶと内部フラグがクリアされるため、必要な判定を戻り値に対して行う。
 
 ```rust
@@ -455,6 +456,9 @@ pub struct DataProps {
 ```
 
 `get_decode_error_data_props()` は、最後のデコードエラーに関連する入力情報を返す。
+取得するとデコーダー内の情報はクリアされる。`flush()` でもクリアされる。
+フレームスレッドではエラーが後から報告されるため、最後に送信したパケットではなく、
+以前に送信したパケットの情報になることがある。
 
 - `timestamp`：コンテナーのタイムスタンプ。不明の場合は `i64::MIN`
 - `duration`：コンテナーの再生時間。不明の場合は `0`

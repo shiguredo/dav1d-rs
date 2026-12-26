@@ -13,6 +13,8 @@
 
 - [ADD] `DecoderConfig` に `logger` を追加し、dav1d のログ出力を破棄またはコールバックで受け取れるようにする
   - @voluntas
+- [UPDATE] dav1d を 1.5.4 から 1.6.0 に更新する
+  - @voluntas
 
 ### misc
 
